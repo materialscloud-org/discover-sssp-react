@@ -81,21 +81,18 @@ export default class SsspDataService {
   };
 
   static fetchBandsCalcUUIDs = async (
-    functional: string,
     element: string,
   ): Promise<PseudoBandsCalcUUIDsMap> => {
-    const content = await SsspDataService.fetchBandsCalcUUIDsAll(functional);
+    const content = await SsspDataService.fetchBandsCalcUUIDsAll();
     return (content?.[element] || {}) as PseudoBandsCalcUUIDsMap;
   };
 
-  static fetchBandsCalcUUIDsAll = async (
-    functional: string,
-  ): Promise<BandsCalcUUIDsMap> => {
+  static fetchBandsCalcUUIDsAll = async (): Promise<BandsCalcUUIDsMap> => {
     if (SsspDataService.bandsCalcUUIDsCache) {
       return SsspDataService.bandsCalcUUIDsCache;
     }
 
-    const url = `${DATA_URL}/${functional}/info/bands.json`;
+    const url = `${DATA_URL}/info/bands.json`;
     const response = await fetch(url);
     const content = (await response.json()) as BandsCalcUUIDsMap;
 
@@ -103,12 +100,10 @@ export default class SsspDataService {
     return SsspDataService.bandsCalcUUIDsCache;
   };
 
-  static fetchPseudoFilenames = async (
-    functional: string,
-  ): Promise<PseudoFilenames> => {
+  static fetchPseudoFilenames = async (): Promise<PseudoFilenames> => {
     if (SsspDataService.filenamesCache) return SsspDataService.filenamesCache;
 
-    const url = `${DATA_URL}/${functional}/info/filenames.json`;
+    const url = `${DATA_URL}/info/filenames.json`;
     const response = await fetch(url);
     const content = (await response.json()) as PseudoFilenames;
     SsspDataService.filenamesCache = content || {};
@@ -142,12 +137,11 @@ export default class SsspDataService {
   };
 
   static fetchElementsInfo = async (
-    functional: string,
     libraries: string[],
   ): Promise<ElementsInfo> => {
     const response = await Promise.all(
       libraries.map(async (library) => {
-        const url = `${DATA_URL}/${functional}/info/libraries/${library}.json`;
+        const url = `${DATA_URL}/info/libraries/${library}.json`;
         const response = await fetch(url);
         const info = await response.json();
         return { [library]: info || {} };
@@ -160,41 +154,33 @@ export default class SsspDataService {
     return elementsInfo || ({} as ElementsInfo);
   };
 
-  static fetchEosData = async (
-    functional: string,
-    element: string,
-  ): Promise<EosPseudosMap> => {
-    const url = `${DATA_URL}/${functional}/eos/${element}.json`;
+  static fetchEosData = async (element: string): Promise<EosPseudosMap> => {
+    const url = `${DATA_URL}/eos/${element}.json`;
     const response = await fetch(url);
     const eosData: EosPseudosMap = await response.json();
     return eosData || ({} as EosPseudosMap);
   };
 
-  static fetchBandsData = async (
-    functional: string,
-    element: string,
-  ): Promise<BandsPseudosMap> => {
-    const url = `${DATA_URL}/${functional}/bands/${element}.json`;
+  static fetchBandsData = async (element: string): Promise<BandsPseudosMap> => {
+    const url = `${DATA_URL}/bands/${element}.json`;
     const response = await fetch(url);
     const bandsPseudoMap: BandsPseudosMap = await response.json();
     return bandsPseudoMap || ({} as BandsPseudosMap);
   };
 
   static fetchBandChessboardData = async (
-    functional: string,
     element: string,
   ): Promise<BandChessboardsData> => {
-    const url = `${DATA_URL}/${functional}/chessboards/${element}.json`;
+    const url = `${DATA_URL}/chessboards/${element}.json`;
     const response = await fetch(url);
     const bandChessboardsData: BandChessboardsData = await response.json();
     return bandChessboardsData || {};
   };
 
   static fetchPseudosConvergenceData = async (
-    functional: string,
     element: string,
   ): Promise<PseudoConvergenceData> => {
-    const url = `${DATA_URL}/${functional}/summary/${element}.json`;
+    const url = `${DATA_URL}/summary/${element}.json`;
     const response = await fetch(url);
     const pseudoConvergenceData: PseudoConvergenceData = await response.json();
     return pseudoConvergenceData || ({} as PseudoConvergenceData);

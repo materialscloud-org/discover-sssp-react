@@ -7,7 +7,7 @@ import { FamilyContext } from "@sssp/context";
 import styles from "./InvalidPage.module.scss";
 
 const InvalidPage: React.FC = () => {
-  const { defaultFunctional, defaultLibrary } = useContext(FamilyContext);
+  const { defaultLibrary } = useContext(FamilyContext);
 
   return (
     <div id={styles.invalidPage}>
@@ -15,7 +15,7 @@ const InvalidPage: React.FC = () => {
       <p>Sorry, this page doesn't exist</p>
       <Link
         replace
-        to={`/pseudopotentials/${defaultFunctional}/${defaultLibrary}`}
+        to={`/pseudopotentials/${defaultLibrary}`}
       >
         <Button variant="primary">Go to periodic table</Button>
       </Link>

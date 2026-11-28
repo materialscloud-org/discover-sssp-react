@@ -13,8 +13,7 @@ import styles from "./TablePage.module.scss";
 
 const TablePage: React.FC = () => {
   const location = useLocation();
-  const { activeLibrary, setActiveLibrary, activeFunctional } =
-    useContext(FamilyContext);
+  const { activeLibrary, setActiveLibrary } = useContext(FamilyContext);
 
   useEffect(() => {
     const segments = location.pathname.split("/").filter(Boolean);
@@ -26,7 +25,7 @@ const TablePage: React.FC = () => {
     <div id={styles.tablePage}>
       <header className="page-title">
         <h1 className="display-6">
-          SSSP {activeFunctional} {capitalize(activeLibrary)} v{ssspVersion}
+          SSSP {capitalize(activeLibrary)} v{ssspVersion}
         </h1>
       </header>
       <HoverProvider>
@@ -41,6 +40,12 @@ const TablePage: React.FC = () => {
           </Col>
         </Row>
       </HoverProvider>
+      <p className="small text-muted text-start mb-0">
+        <em>
+          SSSP pseudopotentials were tested only with the PBE functional;
+          reliability with other functionals is not guaranteed
+        </em>
+      </p>
     </div>
   );
 };

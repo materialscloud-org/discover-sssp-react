@@ -27,13 +27,13 @@ interface ElementProviderProps {
 export const ElementProvider: React.FC<ElementProviderProps> = ({
   children,
 }) => {
-  const { activeFunctional, libraries } = useContext(FamilyContext);
+  const { libraries } = useContext(FamilyContext);
   const [loadingInfo, setLoadingInfo] = useState(true);
   const [elementsInfo, setElementsInfo] = useState({} as ElementsInfo);
   const [element, setElement] = useState("");
 
   useEffect(() => {
-    SsspDataService.fetchElementsInfo(activeFunctional, libraries)
+    SsspDataService.fetchElementsInfo(libraries)
       .then((info) => {
         setElementsInfo(info);
       })
@@ -43,7 +43,7 @@ export const ElementProvider: React.FC<ElementProviderProps> = ({
       .finally(() => {
         setLoadingInfo(false);
       });
-  }, [activeFunctional, libraries]);
+  }, [libraries]);
 
   const ssspPseudos = useMemo(
     () =>

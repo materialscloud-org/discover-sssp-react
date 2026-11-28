@@ -22,8 +22,7 @@ const tabs = {
 const DetailsPage: React.FC = () => {
   const navigate = useNavigate();
   const params = useParams();
-  const { activeLibrary, activeFunctional, functionals } =
-    useContext(FamilyContext);
+  const { activeLibrary } = useContext(FamilyContext);
   const { element, setElement, elementsInfo } = useContext(ElementContext);
   const elementValue = element || params.element || "";
 
@@ -45,7 +44,7 @@ const DetailsPage: React.FC = () => {
   }, [navigate, params.element, setElement]);
 
   const { activeTab, defaultTab, selectTab } = useRoutedTabs(tabs, {
-    segmentIndex: 4,
+    segmentIndex: 3,
     resetAfterIndex: true,
   });
 
@@ -53,9 +52,7 @@ const DetailsPage: React.FC = () => {
     <div id={styles.detailsPage}>
       <Button
         id={styles.backButton}
-        onClick={() =>
-          navigate(`/pseudopotentials/${activeFunctional}/${activeLibrary}`)
-        }
+        onClick={() => navigate(`/pseudopotentials/${activeLibrary}`)}
       >
         Back to table
       </Button>
@@ -69,35 +66,7 @@ const DetailsPage: React.FC = () => {
             onChange={(selectedOption) => {
               const selectedElement = selectedOption?.value;
               if (selectedElement) {
-                navigate(
-                  `/pseudopotentials/${activeFunctional}/${selectedElement}/${activeTab}`,
-                );
-              }
-            }}
-            isSearchable
-          />
-        </div>
-        <div
-          id={styles.functionalSelector}
-          className={styles.selectorContainer}
-        >
-          <div className={styles.selectorLabel}>Functional:</div>
-          <Select
-            className={styles.selector}
-            value={{
-              value: activeFunctional,
-              label: activeFunctional.toUpperCase(),
-            }}
-            options={functionals.map((functional) => ({
-              value: functional,
-              label: functional.toUpperCase(),
-            }))}
-            onChange={(selectedOption) => {
-              const selectedFunctional = selectedOption?.value;
-              if (selectedFunctional && elementValue) {
-                navigate(
-                  `/pseudopotentials/${selectedFunctional}/${elementValue}/${activeTab}`,
-                );
+                navigate(`/pseudopotentials/${selectedElement}/${activeTab}`);
               }
             }}
             isSearchable
